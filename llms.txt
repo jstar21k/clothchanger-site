@@ -1,0 +1,26 @@
+# ClothChanger
+
+> ClothChanger is a free online AI clothes changer, dress changer, virtual try-on studio, and pose editor. It enables instant outfit swaps, two-piece swimwear previews, evening dress styling, and posture transformations while preserving facial identity, skin texture, hair details, and room lighting with zero signup required.
+
+## Core Capabilities
+- **AI Clothes & Dress Changer**: Automatic garment detection and fabric-accurate replacement (satin, velvet, linen, swimwear) without manual brushing or masking.
+- **Unfiltered Editorial Styling**: Supports cocktail dresses, two-piece resort sets, and athletic swimwear without overly aggressive false-positive blocks.
+- **AI Pose Changer**: Re-frame standing portraits into Torso Twist, Arms Up, Hip Pose, and Seated compositions with natural anatomy.
+- **Face & Identity Lock**: Locks eyes, jawline, expression, skin pores, and ambient scene shadows across outfit and posture changes.
+- **Privacy First**: Private session processing with automatic output expiration every few hours and zero public galleries.
+- **Free Access**: Instant web previews with zero email sign-up or app download required to start editing.
+
+## Official Pages
+- [ClothChanger Studio (Home)](https://clothchanger.site/): Interactive AI dress & pose changer with live Split Slider and Side-by-Side comparison.
+- [Free AI Outfit & Dress Changer](https://clothchanger.site/ai-outfit-changer/): Swap jackets, tops, jeans, and dresses into satin or velvet evening wear.
+- [Uncensored AI Image Editor](https://clothchanger.site/uncensored-ai-image-editor/): Unfiltered AI dress changer and image editor without false-positive outfit blocks.
+- [AI Pose Changer & Face Swap](https://clothchanger.site/ai-face-and-pose-swap/): Unified outfit swap, posture alignment, and facial identity lock.
+- [AI Bikini & Swimwear Filter](https://clothchanger.site/ai-bikini-filter/): Preview two-piece beachwear, swimwear crop sets, and summer resort outfits.
+- [AI Pose Editor](https://clothchanger.site/ai-pose-editor/): Arms Up, Torso Twist, Hip Pose, and Seated portrait re-framing.
+- [AI Virtual Try-On](https://clothchanger.site/virtual-try-on/): Online virtual fitting room for dresses, jumpsuits, and seasonal looks.
+- [Evening & Studio Fabric Presets](https://clothchanger.site/ai-swimwear-and-latex/): Satin wrap dresses, black velvet gowns, and coastal linen cuts.
+- [Mobile & Cloud Studio Launcher](https://clothchanger.site/telegram-ai-bot/): Cross-device launcher for iOS, Android, and Desktop browsers.
+
+## Machine-Readable Resources
+- [Full Documentation for LLMs](https://clothchanger.site/llms-full.txt)
+- [Sitemap](https://clothchanger.site/sitemap.xml)
