@@ -13,10 +13,22 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://clothchanger.site/ai-bikini-filter/</loc>
+    <loc>https://clothchanger.site/uncensored-ai-image-editor/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://clothchanger.site/ai-face-and-pose-swap/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://clothchanger.site/ai-bikini-filter/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://clothchanger.site/ai-pose-editor/</loc>
@@ -40,6 +52,6 @@
     <loc>https://clothchanger.site/telegram-ai-bot/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.80</priority>
   </url>
 </urlset>
