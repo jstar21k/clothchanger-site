@@ -19,44 +19,44 @@ document.addEventListener("DOMContentLoaded", () => {
   const viewBtns = document.querySelectorAll("[data-view-mode]");
   const usecaseTabs = document.querySelectorAll("[data-usecase-key]");
 
-  let currentBefore = beforeImg ? beforeImg.getAttribute("src") : "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-before.jpg";
-  let currentAfter = afterImg ? afterImg.getAttribute("src") : "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-swimwear.jpg";
-  let currentLabel = afterTag ? afterTag.textContent : "Swimwear + Twist";
-  let currentPose = "Torso Twist";
+  let currentBefore = beforeImg ? beforeImg.getAttribute("src") : "https://clothchanger-site.jstar69k.workers.dev/assets/indian1-before.jpg";
+  let currentAfter = afterImg ? afterImg.getAttribute("src") : "https://clothchanger-site.jstar69k.workers.dev/assets/indian1-bikini.jpg";
+  let currentLabel = afterTag ? afterTag.textContent : "Black Bikini";
+  let currentPose = "Hip Pose";
   let uploadedName = "";
 
   const USECASES = {
-    swimwear: {
-      title: "Blazer → Black Swimwear & Torso Twist",
-      desc: "Replace layered outfits with fitted two-piece swimwear and natural posture shifts while keeping facial identity, hair, and lighting intact.",
-      before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-before.jpg",
-      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-swimwear.jpg",
-      beforeLbl: "Original",
-      afterLbl: "Swimwear + Twist"
+    bikini: {
+      title: "Indian Saree → Glossy Black String Bikini",
+      desc: "Swap traditional sarees, kurtis, or casual dresses into sleek black bikini swimwear while preserving bangles, jhumkas, bindi, and natural skin texture.",
+      before: "https://clothchanger-site.jstar69k.workers.dev/assets/indian1-before.jpg",
+      after: "https://clothchanger-site.jstar69k.workers.dev/assets/indian1-bikini.jpg",
+      beforeLbl: "Red Saree",
+      afterLbl: "Black Bikini"
+    },
+    lingerie: {
+      title: "Saree → Black Floral Lace Lingerie Set",
+      desc: "Preview delicate black lace lingerie and bralette sets directly on your portrait with zero face drift or background warping.",
+      before: "https://clothchanger-site.jstar69k.workers.dev/assets/indian2-before.jpg",
+      after: "https://clothchanger-site.jstar69k.workers.dev/assets/indian2-lingerie.jpg",
+      beforeLbl: "Printed Saree",
+      afterLbl: "Lace Lingerie"
+    },
+    latex: {
+      title: "Saree → Glossy Black Latex Corset & Briefs",
+      desc: "High-contrast studio latex styling keeping Indian jewelry, skin pores, and doorway lighting 100% authentic.",
+      before: "https://clothchanger-site.jstar69k.workers.dev/assets/indian1-before.jpg",
+      after: "https://clothchanger-site.jstar69k.workers.dev/assets/indian1-latex.jpg",
+      beforeLbl: "Red Saree",
+      afterLbl: "Latex Corset"
     },
     pose: {
-      title: "Standing Portrait → Cocktail Dress + Arms Up Pose",
-      desc: "Uncensored pose and dress changer in one pass — switch body arm alignment cleanly without distorted fingers or face drift.",
-      before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-before.jpg",
-      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-pose.jpg",
-      beforeLbl: "Standing",
-      afterLbl: "Arms Up + Cocktail"
-    },
-    resort: {
-      title: "Sundress → Two-Piece Resort & Hip Pose",
-      desc: "Test stylish bikini-cut two-piece resort sets and confident hip poses on sunny outdoor travel photos.",
-      before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample3-before.jpg",
-      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample3-emerald.jpg",
-      beforeLbl: "Sundress",
-      afterLbl: "Two-Piece + Hip Pose"
-    },
-    casual: {
-      title: "Casual Wardrobe & Colorway Swap",
-      desc: "Preview instant top swaps, evening satin dresses, or velvet gowns before styling shoots.",
-      before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample4-before.jpg",
-      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample4-after.jpg",
-      beforeLbl: "Top A",
-      afterLbl: "White Ribbed Top"
+      title: "Standing Saree → Crimson Satin Slip + Arms Up Pose",
+      desc: "Simultaneous uncensored dress and pose changer — switch clothing into satin sleepwear and raise both arms behind hair cleanly.",
+      before: "https://clothchanger-site.jstar69k.workers.dev/assets/indian2-before.jpg",
+      after: "https://clothchanger-site.jstar69k.workers.dev/assets/indian2-pose.jpg",
+      beforeLbl: "Printed Saree",
+      afterLbl: "Satin + Arms Up"
     }
   };
 
