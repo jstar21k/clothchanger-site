@@ -194,8 +194,8 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; margin: 0 0 12px;
   max-width: 700px; aspect-ratio: auto; max-height: none;
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: transparent; border: 0; box-shadow: none; overflow: visible;
 }
-.compare-box.mode-sidebyside .compare-before { position: relative; clip-path: none !important; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 3 / 4.2; }
-.compare-box.mode-sidebyside #compare-after-img { position: relative; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.25); aspect-ratio: 3 / 4.2; }
+.compare-box.mode-sidebyside .compare-before { order: 1; position: relative; clip-path: none !important; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 3 / 4.2; }
+.compare-box.mode-sidebyside #compare-after-img { order: 2; position: relative; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.25); aspect-ratio: 3 / 4.2; }
 .compare-box.mode-sidebyside .compare-line,
 .compare-box.mode-sidebyside .compare-knob { display: none; }
 
