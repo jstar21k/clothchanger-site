@@ -194,6 +194,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Lightweight privacy-safe visitor & CTA telemetry
+  const TRACK_URL = "https://clothchanger-site.jstar69k.workers.dev/api/event";
+  function sendEvent(type) {
+    try {
+      let refHost = "direct";
+      if (document.referrer) {
+        try { refHost = new URL(document.referrer).hostname || "direct"; } catch {}
+      }
+      const payload = JSON.stringify({ type, path: location.pathname, ref: refHost });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(TRACK_URL, new Blob([payload], { type: "application/json" }));
+      } else {
+        fetch(TRACK_URL, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+      }
+    } catch {}
+  }
+  sendEvent("view");
+  document.querySelectorAll('a[href*="img-editor-bot"]').forEach((el) => {
+    el.addEventListener("click", () => sendEvent("cta"));
+  });
+
   usecaseTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       usecaseTabs.forEach((t) => t.classList.remove("active"));
