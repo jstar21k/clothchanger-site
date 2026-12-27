@@ -139,11 +139,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 300);
   }
 
+  function syncActiveCards(beforeSrc, afterSrc) {
+    sampleBtns.forEach((b) => {
+      const match = b.getAttribute("data-before") === beforeSrc;
+      b.classList.toggle("active", Boolean(match));
+    });
+    styleBtns.forEach((b) => {
+      const match = b.getAttribute("data-style-src") === afterSrc;
+      b.classList.toggle("active", Boolean(match));
+    });
+  }
+
   sampleBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.id === "photo-dropzone") return;
-      sampleBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       uploadedFileName = "";
       activeSample = {
         id: btn.getAttribute("data-sample-id"),
@@ -151,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
         after: btn.getAttribute("data-after"),
         label: btn.getAttribute("data-label") || "AI Swap"
       };
+      syncActiveCards(activeSample.before, activeSample.after);
       if (beforeImg) beforeImg.src = activeSample.before;
       if (afterImg) afterImg.src = activeSample.after;
       if (afterTag) afterTag.textContent = activeSample.label;
@@ -163,8 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   styleBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      styleBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
       const src = btn.getAttribute("data-style-src");
       const lbl = btn.getAttribute("data-style-label") || "AI Swap";
       const customBefore = btn.getAttribute("data-before-src");
@@ -174,6 +182,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       activeSample.after = src;
       activeSample.label = lbl;
+      if (!uploadedFileName) syncActiveCards(activeSample.before, activeSample.after);
+      else {
+        styleBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
       if (afterImg && !uploadedFileName) afterImg.src = src;
       if (afterTag) afterTag.textContent = lbl;
       if (promptInput && btn.getAttribute("data-prompt")) {
