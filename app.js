@@ -203,11 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
         try { refHost = new URL(document.referrer).hostname || "direct"; } catch {}
       }
       const payload = JSON.stringify({ type, path: location.pathname, ref: refHost });
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(TRACK_URL, payload);
-      } else {
-        fetch(TRACK_URL, { method: "POST", body: payload, keepalive: true }).catch(() => {});
-      }
+      fetch(TRACK_URL, { method: "POST", body: payload, keepalive: true, credentials: "omit" }).catch(() => {});
     } catch {}
   }
   sendEvent("view");
