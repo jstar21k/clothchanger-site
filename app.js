@@ -20,31 +20,39 @@ document.addEventListener("DOMContentLoaded", () => {
   const usecaseTabs = document.querySelectorAll("[data-usecase-key]");
 
   let currentBefore = beforeImg ? beforeImg.getAttribute("src") : "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-before.jpg";
-  let currentAfter = afterImg ? afterImg.getAttribute("src") : "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-after.jpg";
-  let currentLabel = afterTag ? afterTag.textContent : "Emerald Satin";
-  let currentPose = "Original Pose";
+  let currentAfter = afterImg ? afterImg.getAttribute("src") : "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-swimwear.jpg";
+  let currentLabel = afterTag ? afterTag.textContent : "Swimwear + Twist";
+  let currentPose = "Torso Twist";
   let uploadedName = "";
 
   const USECASES = {
-    satin: {
-      title: "Casual Blazer → Emerald Satin Dress",
-      desc: "Turn everyday jackets, tops, or denim into tailored evening wear while keeping exact facial features, lighting, and hands natural.",
+    swimwear: {
+      title: "Blazer → Black Swimwear & Torso Twist",
+      desc: "Replace layered outfits with fitted two-piece swimwear and natural posture shifts while keeping facial identity, hair, and lighting intact.",
       before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-before.jpg",
-      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-after.jpg",
+      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-swimwear.jpg",
       beforeLbl: "Original",
-      afterLbl: "Emerald Satin"
+      afterLbl: "Swimwear + Twist"
+    },
+    pose: {
+      title: "Standing Portrait → Cocktail Dress + Arms Up Pose",
+      desc: "Uncensored pose and dress changer in one pass — switch body arm alignment cleanly without distorted fingers or face drift.",
+      before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-before.jpg",
+      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample2-pose.jpg",
+      beforeLbl: "Standing",
+      afterLbl: "Arms Up + Cocktail"
     },
     resort: {
-      title: "Cotton Sundress → Tailored Resort Dress",
-      desc: "Preview vacation dresses and summer silhouettes directly on outdoor travel portraits with matched natural sunlight.",
+      title: "Sundress → Two-Piece Resort & Hip Pose",
+      desc: "Test stylish bikini-cut two-piece resort sets and confident hip poses on sunny outdoor travel photos.",
       before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample3-before.jpg",
-      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample3-after.jpg",
-      beforeLbl: "Original",
-      afterLbl: "Crimson Resort"
+      after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample3-emerald.jpg",
+      beforeLbl: "Sundress",
+      afterLbl: "Two-Piece + Hip Pose"
     },
     casual: {
-      title: "Streetwear & Tops → Custom Colorways",
-      desc: "Test subtle wardrobe swaps, tank tops, or layered studio looks without booking a photoshoot.",
+      title: "Casual Wardrobe & Colorway Swap",
+      desc: "Preview instant top swaps, evening satin dresses, or velvet gowns before styling shoots.",
       before: "https://clothchanger-site.jstar69k.workers.dev/assets/sample4-before.jpg",
       after: "https://clothchanger-site.jstar69k.workers.dev/assets/sample4-after.jpg",
       beforeLbl: "Top A",
@@ -62,7 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (range && Number(range.value) !== p) range.value = String(p);
   }
 
-  // Native range slider guarantees 100% responsive drag on desktop mouse + mobile touch
   if (range) {
     range.addEventListener("input", (e) => setSplit(e.target.value));
     range.addEventListener("change", (e) => setSplit(e.target.value));
@@ -76,23 +83,15 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!box) return;
       const mode = btn.getAttribute("data-view-mode");
       box.classList.remove("mode-sidebyside", "mode-single");
-      if (mode === "side") {
-        box.classList.add("mode-sidebyside");
-      } else if (mode === "single") {
-        box.classList.add("mode-single");
-      } else {
-        setSplit(50);
-      }
+      if (mode === "side") box.classList.add("mode-sidebyside");
+      else if (mode === "single") box.classList.add("mode-single");
+      else setSplit(50);
     });
   });
 
   function syncHighlights(bSrc, aSrc) {
-    sampleBtns.forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-before") === bSrc);
-    });
-    presetBtns.forEach((b) => {
-      b.classList.toggle("active", b.getAttribute("data-style-src") === aSrc);
-    });
+    sampleBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-before") === bSrc));
+    presetBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-style-src") === aSrc));
   }
 
   sampleBtns.forEach((btn) => {
@@ -142,7 +141,23 @@ document.addEventListener("DOMContentLoaded", () => {
       poseBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentPose = btn.getAttribute("data-pose-name") || "Original Pose";
-      if (promptNote) promptNote.textContent = `Preset: ${currentLabel} · ${currentPose}`;
+      const pAfter = btn.getAttribute("data-pose-src");
+      const pBefore = btn.getAttribute("data-pose-before");
+      const pLabel = btn.getAttribute("data-pose-label");
+      if (pAfter && !uploadedName) {
+        if (pBefore) {
+          currentBefore = pBefore;
+          if (beforeImg) beforeImg.src = pBefore;
+        }
+        currentAfter = pAfter;
+        currentLabel = pLabel || currentPose;
+        if (afterImg) afterImg.src = pAfter;
+        if (afterTag) afterTag.textContent = currentLabel;
+        syncHighlights(currentBefore, currentAfter);
+      }
+      if (promptBox && btn.getAttribute("data-prompt")) promptBox.value = btn.getAttribute("data-prompt");
+      if (promptNote) promptNote.textContent = `Pose active: ${currentPose} (${currentLabel}).`;
+      setSplit(50);
     });
   });
 
@@ -154,8 +169,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (afterImg) afterImg.src = url;
     sampleBtns.forEach((b) => b.classList.remove("active"));
     if (dropzone) dropzone.classList.add("active");
-    if (promptNote) promptNote.textContent = `Loaded "${file.name}". Launch Studio to render "${currentLabel}" in HD.`;
-    if (launchBtn) launchBtn.textContent = `Render "${currentLabel}" in Studio →`;
+    if (promptNote) promptNote.textContent = `Loaded "${file.name}". Open Studio to render "${currentLabel}" in HD.`;
+    if (launchBtn) launchBtn.textContent = `Render "${currentLabel}" Free →`;
     setSplit(65);
   }
 
