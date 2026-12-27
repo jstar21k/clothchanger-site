@@ -204,9 +204,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const payload = JSON.stringify({ type, path: location.pathname, ref: refHost });
       if (navigator.sendBeacon) {
-        navigator.sendBeacon(TRACK_URL, new Blob([payload], { type: "application/json" }));
+        navigator.sendBeacon(TRACK_URL, payload);
       } else {
-        fetch(TRACK_URL, { method: "POST", body: payload, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
+        fetch(TRACK_URL, { method: "POST", body: payload, keepalive: true }).catch(() => {});
       }
     } catch {}
   }
