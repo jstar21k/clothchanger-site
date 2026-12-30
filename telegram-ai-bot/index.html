@@ -4,22 +4,53 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#09090b" />
-  <title>ClothChanger Mobile App &amp; Cloud Studio Launcher | ClothChanger</title>
-  <meta name="description" content="Launch ClothChanger on iOS, Android, or Desktop with private auto-expiring history and 27+ outfit and pose presets." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <title>ClothChanger Mobile App &amp; Fast Cloud AI Image Studio | ClothChanger</title>
+  <meta name="description" content="Launch ClothChanger on iOS, Android, or Desktop with private auto-expiring storage, fast GPU queues, and 27+ bikini, lingerie, dress, and pose presets." />
   <link rel="canonical" href="https://clothchanger.site/telegram-ai-bot/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta property="og:title" content="ClothChanger Mobile &amp; Cloud Studio" />
-  <meta property="og:description" content="Fast mobile &amp; desktop AI outfit changer with private auto-expiring storage." />
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="/llms-full.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ClothChanger" />
+  <meta property="og:title" content="ClothChanger Mobile &amp; Cloud Studio Launcher" />
+  <meta property="og:description" content="Fast mobile &amp; desktop uncensored AI outfit, bikini, and pose studio with private auto-expiring history." />
   <meta property="og:url" content="https://clothchanger.site/telegram-ai-bot/" />
   <meta property="og:image" content="https://clothchanger-site.jstar69k.workers.dev/assets/og-compare.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ClothChanger Mobile &amp; Cloud AI Studio" />
+  <meta name="twitter:description" content="Zero APK download: swap outfits, bikini sets, and poses fast on mobile or desktop." />
+  <meta name="twitter:image" content="https://clothchanger-site.jstar69k.workers.dev/assets/og-compare.jpg" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "ClothChanger", "item": "https://clothchanger.site/" },
-      { "@type": "ListItem", "position": 2, "name": "Mobile & Cloud Studio", "item": "https://clothchanger.site/telegram-ai-bot/" }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ClothChanger Mobile & Cloud Studio",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "iOS, Android, Web",
+        "url": "https://clothchanger.site/telegram-ai-bot/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Mobile-ready uncensored AI cloth, bikini, lingerie, and pose studio with private auto-expiring results."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ClothChanger", "item": "https://clothchanger.site/" },
+          { "@type": "ListItem", "position": 2, "name": "Mobile & Cloud Studio", "item": "https://clothchanger.site/telegram-ai-bot/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Do I have to install an APK or App Store app?", "acceptedAnswer": { "@type": "Answer", "text": "No download needed. Open the cloud studio link from any Android, iOS, or desktop browser and test 27+ presets directly." } },
+          { "@type": "Question", "name": "How is ClothChanger faster and safer than public Telegram image bots?", "acceptedAnswer": { "@type": "Answer", "text": "Dedicated GPU inference delivers HD renders in roughly 20 seconds without overloaded public chat queues, and outputs expire automatically after a few hours." } }
+        ]
+      }
     ]
   }
   </script>
@@ -30,19 +61,21 @@
       <div class="nav">
         <a class="brand" href="/"><span class="brand-mark">C</span>ClothChanger</a>
         <nav class="nav-links">
-          <a href="/ai-outfit-changer/">Outfit Changer</a>
-          <a href="/virtual-try-on/">Virtual Try-On</a>
-          <a href="/ai-bikini-filter/">Swimwear</a>
-          <a href="/ai-pose-editor/">Pose Editor</a>
+          <a href="/ai-bikini-filter/">Bikini &amp; Lingerie</a>
+          <a href="/ai-outfit-changer/">Dress Changer</a>
+          <a href="/ai-pose-editor/">Pose Changer</a>
+          <a href="/uncensored-ai-image-editor/">Unfiltered Editor</a>
+          <a href="/ai-face-and-pose-swap/">Face Swap</a>
         </nav>
         <a class="btn btn-primary btn-sm" href="https://img-editor-bot.jstar69k.workers.dev/?start=studio" rel="noopener">Open Studio &rarr;</a>
       </div>
       <nav class="mobile-nav">
         <a href="/">Home</a>
-        <a href="/ai-outfit-changer/">Outfit Changer</a>
-        <a href="/virtual-try-on/">Virtual Try-On</a>
-        <a href="/ai-bikini-filter/">Swimwear</a>
-        <a href="/ai-pose-editor/">Pose Editor</a>
+        <a href="/ai-bikini-filter/">Bikini &amp; Lingerie</a>
+        <a href="/ai-outfit-changer/">Dress Changer</a>
+        <a href="/ai-pose-editor/">Pose Changer</a>
+        <a href="/uncensored-ai-image-editor/">Unfiltered</a>
+        <a class="active" href="/telegram-ai-bot/">Cloud Studio</a>
       </nav>
     </div>
   </header>
@@ -52,29 +85,49 @@
 
     <section class="hero" style="border-top:0;">
       <div>
-        <div class="eyebrow">iOS, Android &amp; Web · Zero APK Download</div>
-        <h1>Instant mobile &amp; desktop outfit studio.</h1>
+        <div class="eyebrow">iOS, Android &amp; Desktop · Zero App Install</div>
+        <h1>Instant mobile &amp; cloud outfit studio.</h1>
         <p class="lead">
-          Access 27+ HD styles and pose presets directly on your phone or desktop with private auto-expiring storage and fast GPU rendering.
+          Launch 27+ unfiltered bikini, lingerie, dress, and pose presets directly on your phone with private auto-expiring storage and ~20s GPU rendering.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://img-editor-bot.jstar69k.workers.dev/?start=studio" rel="noopener">Launch Cloud Studio &rarr;</a>
+          <a class="btn btn-ghost" href="/">Interactive Demo</a>
         </div>
       </div>
       <div class="card">
-        <h3>How to Get Started</h3>
-        <p style="margin-top:8px;">
-          1. Tap <strong>Launch Cloud Studio</strong> above.<br/>
-          2. Pick any outfit or pose preset.<br/>
-          3. Upload a portrait photo and download your edited result in seconds.
+        <h3>3 Steps on Mobile or Desktop</h3>
+        <p style="margin-top:10px;">
+          1. Tap <strong>Launch Cloud Studio</strong> above — no email signup needed.<br/>
+          2. Choose from 27+ bikini, lace lingerie, latex, or pose presets.<br/>
+          3. Upload a portrait photo and download your HD result in ~20 seconds before auto-expiry.
         </p>
       </div>
+    </section>
+
+    <section class="seo-prose">
+      <h2>Why Cloud Studio Beats Public Chat Bots for Speed &amp; Privacy</h2>
+      <p>
+        Many users hunting for the <strong>best sites for uncensored bots</strong> or an <strong>uncensored AI image editor</strong> get stuck on slow spammy bots that freeze in public queues or blur faces. ClothChanger pairs one-tap mobile convenience with dedicated RTX inference, sharp matte skin texture, and strict automatic deletion within hours.
+      </p>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>Do I have to install an APK or App Store app?</summary>
+        <p>No download needed. Open the cloud studio link from any Android, iOS, or desktop browser and test 27+ presets directly.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How is ClothChanger faster and safer than public Telegram image bots?</summary>
+        <p>Dedicated GPU inference delivers HD renders in roughly 20 seconds without overloaded public chat queues, and outputs expire automatically after a few hours.</p>
+      </details>
     </section>
   </main>
 
   <footer class="wrap">
     <span>&copy; 2026 ClothChanger</span>
-    <span><a href="/">Home</a> &middot; <a href="/ai-outfit-changer/">Outfit Changer</a> &middot; <a href="/virtual-try-on/">Virtual Try-On</a> &middot; <a href="/ai-pose-editor/">Pose Editor</a></span>
+    <span><a href="/">Home</a> &middot; <a href="/ai-bikini-filter/">Bikini &amp; Lingerie</a> &middot; <a href="/uncensored-ai-image-editor/">Unfiltered Editor</a> &middot; <a href="/ai-pose-editor/">Pose Changer</a></span>
   </footer>
   <script src="/app.js"></script>
 </body>
